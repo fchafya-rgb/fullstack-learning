@@ -35,10 +35,20 @@
 для расчёта штрафа. На "утеряна или нет" (больше 30 дней) это никак не влияет — тот порог остаётся прежним, от полного
 количества дней просрочки."
 */
+
+/*
+Тикет #2, часть 4
+
+"Отличная работа с расчётом для одной книги! Но у нас есть читатель, который взял сразу несколько книг одновременно.
+Нужно обработать список книг и вывести отчёт по каждой, плюс посчитать общую сумму штрафов за все книги сразу.
+
+Исходные данные: массив с количеством дней просрочки по каждой книге (разные книги могут иметь разную просрочку),
+при этом тип книги и статус постоянного клиента — одинаковые для всех книг в этом списке (читатель один и тот же,
+просто книг несколько)."
+*/
 const daysPremium = 5;
 
-let getDaysBook = 14;
-let totalDaysBook = 50;
+let allBooksDelays = [21, 2, 35, 12, 0];
 
 let penaltyNormalBook = 15;
 let penaltyEpicBook = 50;
@@ -53,34 +63,47 @@ let priceLearnBook = 150;
 let priceBook = 0;
 
 let hasPremium = true;
+let i = 0;
+let clearAllBooksDelays = 0;
+
+let totalSumPenalty = 0;
+
+while (i < allBooksDelays.length) {
+    clearAllBooksDelays = allBooksDelays[i];
+
+    if (hasPremium) {
+        clearAllBooksDelays = clearAllBooksDelays - daysPremium;
+        if (clearAllBooksDelays < 0) {
+            clearAllBooksDelays = 0;
+        }
+    }
+
+    if ( hasBook === 0 ){
+        penaltySum = penaltyNormalBook;
+        priceBook = priceNormalBook;
+    } else if (hasBook === 1){
+        penaltySum = penaltyEpicBook;
+        priceBook = priceEpicBook;
+    } else if ( hasBook === 2) {
+        penaltySum = penaltyLearnBook;
+        priceBook = priceLearnBook;
+
+    } else {
+        console.log(`Вы выбрали не верную категорию книги`);
+    }
 
 
-let countDaysPenalty = totalDaysBook - getDaysBook;
+    if (allBooksDelays[i] > 30) {
+        console.log(`Книга №${i + 1} просрочена более чем на 30 дней. она считается утерянной, штраф - стоимость книги ${priceBook}`)
+        totalSumPenalty = totalSumPenalty + priceBook;
+    } else {
+        console.log(`Книга №${i + 1} просрочена на ${clearAllBooksDelays} дня/дней, сумма штрафа ${penaltySum * clearAllBooksDelays}`);
+        totalSumPenalty = totalSumPenalty + (penaltySum * clearAllBooksDelays);
+    }
 
-if ( hasBook === 0 ){
-    penaltySum = penaltyNormalBook;
-    priceBook = priceNormalBook;
-} else if (hasBook === 1){
-    penaltySum = penaltyEpicBook;
-    priceBook = priceEpicBook;
-} else if ( hasBook === 2) {
-    penaltySum = penaltyLearnBook;
-    priceBook = priceLearnBook;
 
-} else {
-    console.log(`Вы выбрали не верную категорию книги`);
+    i++;
 }
-if (hasPremium && countDaysPenalty < 30) {
-    countDaysPenalty = countDaysPenalty - daysPremium;
-}
-
-if (countDaysPenalty > 30) {
-    console.log(`Книга просрочена более чем на 30 дней. она считается утерянной, штраф - стоимость книги ${priceBook}`);
-} else {
-    console.log(`Книга просрочена на ${countDaysPenalty} дня/дней, сумма штрафа ${penaltySum * countDaysPenalty}`);
-}
-
-
-
+console.log(`Общая сумма штрафа: ${totalSumPenalty}`);
 
 
