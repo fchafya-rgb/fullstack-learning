@@ -11,7 +11,20 @@ Examples(Operator, value1, value2) --> output
 ('/', 49, 7) --> 7
 */
 
-function basicOp(operation, value1, value2){
-    //Code
-    return 0;
+const basicOp = (operation, value1, value2) => {
+
+
+    if (operation === '+') {
+        return value1 + value2
+    } else if (operation === '-') {
+        return value1 - value2
+    } else if (operation === '*') {
+        return value1 * value2
+    } else if (operation === '/') {
+        return value1 / value2
+    } else {
+        return 'Введён неверный математический оператор'
+    }
 }
+
+console.log(basicOp('-',1,2))
