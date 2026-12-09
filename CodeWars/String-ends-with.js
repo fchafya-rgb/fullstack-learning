@@ -11,6 +11,10 @@ Output: false
 */
 
 
-function solution(str, ending){
+const solution = (str, ending) => str.endsWith(ending)
 
-}
+
+
+console.log(solution('abc','bc'));
+console.log(solution('abc','d'));
+
