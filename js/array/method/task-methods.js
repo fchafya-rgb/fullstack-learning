@@ -27,3 +27,8 @@ console.log(`Задача №1: ${newData}`);
 let words = ["кот","собака","слон","мышь","жираф"];
 const newWords = words.filter((a) => a.length > 4);
 console.log(`Задача №2 ${newWords}`);
+
+//Task 3
+let orders = [340, 1200, 89, 670, 2300, 45];
+const price = orders.filter((orders) => orders > 100).reduce((acc,a) => acc + a,0);
+console.log(`Задача №3: ${price}`)
