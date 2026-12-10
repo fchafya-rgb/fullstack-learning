@@ -2,7 +2,9 @@
 Дан массив идентификаторов пользователей: const userIds = [104, 209, 315, 402, 518];.
 Найди первый ID, который больше 300. Если такого нет, верни undefined.
 */
-
+let userIds = [104, 209, 315, 402, 518];
+const searchById = userIds.find((userIds) => userIds > 300);
+console.log(`Task №1: ${searchById}`);
 
 /*
 Задача 2. Проверка прав доступа (.some)
