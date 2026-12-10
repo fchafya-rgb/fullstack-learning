@@ -43,9 +43,8 @@ console.log(`Task 5 Edit logs:${editLogs}`);
 Напиши функцию isIpAllowed(ip), которая возвращает true, если IP не находится в чёрном списке, и false, если забанен.
 */
 const bannedIps = ['192.168.1.1', '10.0.0.5', '172.16.0.2'];
-const ipAdmin = '192.168.100.1'
-const isIpAllowed = ip => bannedIps.includes(ipAdmin);
-console.log(`Task 6: has banned id: ${isIpAllowed()}`);
+const isIpAllowed = ip => !bannedIps.includes(ip);
+console.log(`Task 6: white ip: ${isIpAllowed('192.168.10.1')}`);
 /*
 Задача 7. Топ-3 самых дорогих заказа (.sort + .slice)
 Дан массив сумм заказов за день: const dailyOrders = [450, 1200, 300, 5400, 890, 3100];.
