@@ -51,6 +51,9 @@ console.log(`Task 6: has banned id: ${isIpAllowed()}`);
 Дан массив сумм заказов за день: const dailyOrders = [450, 1200, 300, 5400, 890, 3100];.
 Получи новый массив из 3 самых крупных заказов, отсортированных от большего к меньшему. (Важно: не сломай исходный массив dailyOrders!)
 */
+const dailyOrders = [450, 1200, 300, 5400, 890, 3100];
+const sortDailyOrders = dailyOrders.slice(0,dailyOrders.length).sort((a,b) => b - a).slice(0,3)
+console.log(`Task 7: ${sortDailyOrders}`)
 /*
 Задача 8. Удаление дубликатов из списка email (.filter + .indexOf или Set)
 Дан массив почт, куда по ошибке попали дубли:
