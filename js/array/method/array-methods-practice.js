@@ -26,6 +26,9 @@ console.log(`Task 3: all price > 0: ${everyPrice}`);
 Дан массив хештегов без решётки: const tags = ['js', 'backend', 'nodejs', 'api'];.
 Получи новый массив, где перед каждым словом стоит символ # (например: ['#js', '#backend', ...]).
  */
+const tags = ['js','backend','nodejs','api'];
+const newTags = tags.map(tags => '#' + tags);
+console.log(`Task 4:${newTags}`);
 /*
  Задача 5. Очистка логов от пустых строк (.filter)
 Дан массив логов сервера: const logs = ['INFO: start', '', 'ERROR: timeout', '', 'INFO: ok'];.
