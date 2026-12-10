@@ -34,6 +34,9 @@ console.log(`Task 4:${newTags}`);
 Дан массив логов сервера: const logs = ['INFO: start', '', 'ERROR: timeout', '', 'INFO: ok'];.
 Оставь в новом массиве только непустые строки (длина больше 0).
 */
+const logs = ['INFO: start','','ERROR: timeout','','INFO: ok'];
+const editLogs = logs.filter(logs => logs.length > 0);
+console.log(`Task 5 Edit logs:${editLogs}`);
 /*
 Задача 6. Проверка чёрного списка (.includes)
 Дан массив забаненных IP-адресов: const bannedIps = ['192.168.1.1', '10.0.0.5', '172.16.0.2'];.
