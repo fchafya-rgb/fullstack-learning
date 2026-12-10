@@ -24,3 +24,6 @@ const newData = data.map((data) => data * 0.9);
 console.log(`Задача №1: ${newData}`);
 
 //Task 2
+let words = ["кот","собака","слон","мышь","жираф"];
+const newWords = words.filter((a) => a.length > 4);
+console.log(`Задача №2 ${newWords}`);
