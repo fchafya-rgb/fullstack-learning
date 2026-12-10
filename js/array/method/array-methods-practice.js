@@ -18,6 +18,9 @@ console.log(`Task 2: Has admin: ${hasAdmin}`)
 Дан массив цен товаров: const prices = [120, 450, 890, 0, 340];.
 Проверь, что все товары в списке имеют цену строго больше 0.
 */
+const price = [120, 450, 890, 0, 340];
+const everyPrice = price.every(every => every > 0);
+console.log(`Task 3: all price > 0: ${everyPrice}`);
 /*
 Задача 4. Форматирование тегов для API (.map)
 Дан массив хештегов без решётки: const tags = ['js', 'backend', 'nodejs', 'api'];.
