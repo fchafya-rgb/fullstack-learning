@@ -59,6 +59,11 @@ console.log(`Task 7: ${sortDailyOrders}`)
 const emails = ['a@test.ru', 'b@test.ru', 'a@test.ru', 'c@test.ru', 'b@test.ru'];.
 Получи массив только уникальных адресов.
 */
+const emails = ['a@test.ru','b@test.ru','a@test.ru','c@test.ru','b@test.ru'];
+const noDuplicate = emails.filter((email, index) => {
+    return index === emails.indexOf(email)
+})
+console.log(`Task 8: ${noDuplicate}`)
 /*
 Задача 9. Объединение очередей задач (spread ... или .concat)
 Есть две очереди запросов: const highPriority = ['pay_1', 'pay_2']; и const lowPriority = ['email_1', 'log_1'];.
