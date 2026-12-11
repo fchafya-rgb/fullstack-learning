@@ -88,6 +88,11 @@ const transactions = [1000, -200, 500, 3000, -150, 800];.
 1. Отфильтруй только успешные оплаты (больше 0).
 2. Вычти из каждой оплаты налог 6% (умножь на 0.94).
 3. Посчитай итоговую чистую выручку одной суммой.
+*/
+const transactions = [1000, -200, 500, 3000, -150, 800];
+const sortTransactions = transactions.filter((sum)=> sum > 0).map(sum => sum *0.94).reduce((acc,sum)=> acc + sum,0);
+console.log(`Task 11: ${sortTransactions} руб.`)
+/*
     Задача 12. Нормализация списка логинов (.map + .filter)
 Пользователи при регистрации ввели логины с лишними пробелами и в разном регистре:
     const rawLogins = ['  Admin ', 'user1', '  ', ' Moderator_99', 'test  '];.
