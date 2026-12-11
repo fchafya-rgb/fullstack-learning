@@ -69,6 +69,10 @@ console.log(`Task 8: ${noDuplicate}`)
 Есть две очереди запросов: const highPriority = ['pay_1', 'pay_2']; и const lowPriority = ['email_1', 'log_1'];.
 Создай общий массив allTasks, где сначала идут срочные задачи, затем 'system_check', а в конце — задачи с низким приоритетом.
  */
+const highPriority = ['pay_1','pay_2'];
+const lowPriority =['email_1','log_1'];
+const newArray = [...highPriority,'system_check',...lowPriority]
+console.log(`Task 9: ${newArray}`)
 /*
 Задача 10. Склейка параметров запроса (.join)
 Дан массив фильтров: const filters = ['category=books', 'sort=price', 'inStock=true'];.
