@@ -126,3 +126,17 @@ console.log(`Task 14: ${longWord}`)
 Параметры читателя: const isPremium = true; (первые 5 дней просрочки прощаются), ставка штрафа за день — 10 руб., штраф за утерю (если просрочка больше 30 дней) — 150 руб.
 С помощью цепочки .map() и .reduce() посчитай общую сумму штрафа по всем книгам сразу.
 */
+
+const delays = [21,2,35,12,0];
+const isPremium = true;
+const penaltyOneDay = 10;
+const penaltyLostBook = 150;
+
+const totalSum = delays
+    .map((delays) => {
+        if (isPremium && delays <=5) return 0;
+        if (delays > 30) return penaltyLostBook;
+        return  delays * penaltyOneDay;
+    })
+    .reduce((acc,a) => acc + a,0)
+console.log(`Task 15: ${totalSum}`)
