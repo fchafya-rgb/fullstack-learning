@@ -100,6 +100,9 @@ console.log(`Task 11: ${sortTransactions} руб.`)
 2. Удали пустые строки, которые могли остаться после очистки пробелов.
 3. Отфильтруй логин 'admin', чтобы его нельзя было занять.
 */
+const rawLogins = ['  Admin ', 'user1', '  ', ' Moderator_99', 'test  '];
+const newSortRawLogins = rawLogins.map((rawLogins) => rawLogins.trim().toLowerCase()).filter((rawLogins) => rawLogins.length > 0 && rawLogins !== 'admin')
+console.log(`Task 12: ${newSortRawLogins}`)
 /*
 Задача 13. Подсчёт статистики оценок через .reduce()
 Дан массив оценок сервиса от пользователей: const ratings = [5, 4, 5, 3, 5, 4, 2, 5];.
