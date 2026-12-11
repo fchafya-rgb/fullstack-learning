@@ -78,6 +78,9 @@ console.log(`Task 9: ${newArray}`)
 Дан массив фильтров: const filters = ['category=books', 'sort=price', 'inStock=true'];.
 Собери из них одну строку для URL, соединив элементы через символ & (должно получиться 'category=books&sort=price&inStock=true').
 */
+const filters = ['category=books','sort=price','inStock=true']
+const sortNewString = filters.join('&')
+console.log(`Task 10: ${sortNewString}`);
 /*
 Задача 11. Расчёт выручки с учётом налога (.filter + .map + .reduce)
 Дан массив транзакций (отрицательные числа — это возвраты):
