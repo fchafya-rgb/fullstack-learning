@@ -29,7 +29,11 @@ const products = [
     { id: 105, name: "Webcam", price: 60, stock: 0 }
 ];
 
-console.table(products)
+console.table(products) // Получения списка объектов из массива
+
+let countID = 103;
+const searchById = products.find((id) => countID ===id.id)
+
 
 
 
@@ -37,6 +41,7 @@ console.log(`Выберете действие
 -------------------------------
 1. Список товаро.
 2. Поиск товара по id.
+${JSON.stringify(searchById, null, 2)}
 3. Проверка наличия товаров.
 4. Список доступных товаров для покупки.
 `);
