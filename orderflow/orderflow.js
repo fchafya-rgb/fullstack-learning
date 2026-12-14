@@ -29,10 +29,21 @@ const products = [
     { id: 105, name: "Webcam", price: 60, stock: 0 }
 ];
 
-console.table(products) // Получения списка объектов из массива
+
+
+function getList () {
+    return console.table(products)
+}
+
+
+
+
+
 
 let countID = 103;
 const searchById = products.find((id) => countID ===id.id)
+
+
 
 let searchProducts = 105;
 const checkItem = products.find((products) => searchProducts ===  products.id)
@@ -47,12 +58,15 @@ if (checkItem){
 } else {
     statusChekItem = (` Товар с ID ${searchProducts} не найдет, попробуйте ввести правильный ID`);
 }
-
+getList()
 console.log(`Выберете действие
 -------------------------------
 1. Список товаро.
 2. Поиск товара по id.
-${JSON.stringify(searchById, null, 2)}
+ID:${searchById.id} 
+Наименование товара: ${searchById.name}
+Цена товара: ${searchById.price} руб.
+Остаток: ${searchById.stock} шт.
 3. Проверка наличия товаров.
 ${statusChekItem}
 4. Список доступных товаров для покупки.
