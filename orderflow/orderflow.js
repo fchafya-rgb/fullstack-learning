@@ -34,8 +34,19 @@ console.table(products) // Получения списка объектов из
 let countID = 103;
 const searchById = products.find((id) => countID ===id.id)
 
+let searchProducts = 105;
+const checkItem = products.find((products) => searchProducts ===  products.id)
+let statusChekItem = '';
 
-
+if (checkItem){
+    if (checkItem.stock > 0 && checkItem.price > 0){
+        statusChekItem = (`Товар ${checkItem.name} доступен для продажи`)
+    } else {
+        statusChekItem = (`Товар ${checkItem.name} не доступен для продажи`)
+    }
+} else {
+    statusChekItem = (` Товар с ID ${searchProducts} не найдет, попробуйте ввести правильный ID`);
+}
 
 console.log(`Выберете действие
 -------------------------------
@@ -43,5 +54,6 @@ console.log(`Выберете действие
 2. Поиск товара по id.
 ${JSON.stringify(searchById, null, 2)}
 3. Проверка наличия товаров.
+${statusChekItem}
 4. Список доступных товаров для покупки.
 `);
