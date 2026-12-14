@@ -31,18 +31,18 @@ const products = [
 
 
 
-function getList () {
+function getList () { /// Вывод списка
     return console.table(products)
 }
 
 
-
-
-
-
-let countID = 103;
-const searchById = products.find((id) => countID ===id.id)
-
+function searchById (idSearch){
+    const foundProduct = products.find((idObject) => idSearch === idObject.id)
+    return foundProduct ? `ID: ${foundProduct.id}
+Наименование: ${foundProduct.name}
+Цена: ${foundProduct.price} руб.
+Остаток: ${foundProduct.stock} шт` : `ID: ${idSearch} не найден`
+}
 
 
 let searchProducts = 105;
@@ -58,16 +58,9 @@ if (checkItem){
 } else {
     statusChekItem = (` Товар с ID ${searchProducts} не найдет, попробуйте ввести правильный ID`);
 }
+
+
+
 getList()
-console.log(`Выберете действие
--------------------------------
-1. Список товаро.
-2. Поиск товара по id.
-ID:${searchById.id} 
-Наименование товара: ${searchById.name}
-Цена товара: ${searchById.price} руб.
-Остаток: ${searchById.stock} шт.
-3. Проверка наличия товаров.
-${statusChekItem}
-4. Список доступных товаров для покупки.
-`);
+console.log(searchById(103));
+
