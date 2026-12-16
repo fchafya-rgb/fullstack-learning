@@ -1,3 +1,3 @@
-import {orders} from "./orders.js";
 
-console.log(orders.length);
+export function generateReport(orders) {
+}
